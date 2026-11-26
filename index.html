@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5,000 Movies Master Archive — 200 Scenes Per Movie | Amim Ahsan</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & STUDIO THEMES (STUDIO OBSIDIAN & SCREENPLAY PAPER)
+       ========================================================================== */
+    :root {
+      --bg-app: #090a0d;
+      --bg-panel: #111319;
+      --bg-elevated: #181b24;
+      --bg-stage: #13151c;
+      --bg-input: #0c0e13;
+      --border-subtle: rgba(212, 175, 55, 0.18);
+      --border-strong: rgba(212, 175, 55, 0.45);
+      --text-primary: #f2ede2;
+      --text-secondary: #b4ad9e;
+      --text-muted: #787266;
+      --gold: #d4af37;
+      --gold-light: #f3dc8f;
+      --gold-dim: rgba(212, 175, 55, 0.14);
+      --crimson: #9e2a2b;
+      --crimson-soft: rgba(158, 42, 43, 0.24);
+      --emerald: #2a9d8f;
+      --emerald-soft: rgba(42, 157, 143, 0.18);
+      --shadow-studio: 0 18px 42px rgba(0, 0, 0, 0.55);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-script: "Courier Prime", "Courier New", Courier, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    html[data-theme="paper"] {
+      --bg-app: #ece6da;
+      --bg-panel: #f7f3eb;
+      --bg-elevated: #ede7db;
+      --bg-stage: #ffffff;
+      --bg-input: #f2ede2;
+      --border-subtle: rgba(92, 74, 36, 0.2);
+      --border-strong: rgba(145, 110, 32, 0.55);
+      --text-primary: #1a1815;
+      --text-secondary: #4a443b;
+      --text-muted: #7a7267;
+      --gold: #9a7414;
+      --gold-light: #7c5b0a;
+      --gold-dim: rgba(154, 116, 20, 0.12);
+      --crimson: #8f1d21;
+      --crimson-soft: rgba(143, 29, 33, 0.1);
+      --emerald: #1c6e64;
+      --emerald-soft: rgba(28, 110, 100, 0.1);
+      --shadow-studio: 0 12px 30px rgba(35, 28, 18, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+    }
+
+    /* ==========================================================================
+       2. TOP STUDIO BAR
+       ========================================================================== */
+    .studio-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 64px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      gap: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: var(--gold-dim);
+      border: 1px solid var(--border-strong);
+      color: var(--gold);
+      font-family: var(--font-script);
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--gold);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .author-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border-subtle);
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--gold-dim);
+      color: var(--gold-light);
+    }
+
+    .btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #0b0c0f;
+      border-color: var(--gold);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: var(--gold-light);
+      color: #0b0c0f;
+    }
+
+    .btn-active {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .mobile-drawer-btn {
+      display: none;
+    }
+
+    /* ==========================================================================
+       3. THREE-PANE STUDIO WORKSPACE
+       ========================================================================== */
+    .studio-shell {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr) 330px;
+      min-height: calc(100vh - 64px);
+    }
+
+    .pane {
+      background: var(--bg-panel);
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 64px);
+      position: sticky;
+      top: 64px;
+    }
+
+    .pane-left {
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .pane-right {
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .pane-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pane-heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pane-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .pane-counter {
+      font-family: var(--font-script);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .input-control, .select-control {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 12px;
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+
+    .input-control:focus, .select-control:focus {
+      border-color: var(--gold);
+    }
+
+    .jump-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .jump-row .input-control {
+      flex: 1;
+    }
+
+    .genre-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .pill-btn {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .pill-btn.active {
+      background: var(--gold);
+      color: #090a0d;
+      border-color: var(--gold);
+    }
+
+    .pane-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .pane-footer {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    /* Movie Card Item in Left Catalog */
+    .movie-item {
+      text-align: left;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .movie-item:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .movie-item.active {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      box-shadow: inset 3px 0 0 var(--gold);
+    }
+
+    .movie-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .movie-id-tag {
+      font-family: var(--font-script);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .movie-genre-tag {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .movie-item-title {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .movie-item-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ==========================================================================
+       4. CENTER STAGE: MOVIE DOSSIER & HOLLYWOOD SCREENPLAY READER
+       ========================================================================== */
+    .center-stage {
+      padding: 22px 24px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .movie-hero-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-studio);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-badge {
+      font-family: var(--font-script);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-light);
+    }
+
+    .hero-badge.secondary {
+      background: var(--bg-elevated);
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--gold);
+    }
+
+    .hero-logline {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 820px;
+    }
+
+    .hero-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .spec-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+    }
+
+    .spec-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .spec-val {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Screenplay Toolbar */
+    .script-toolbar {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scene-status-pill {
+      font-family: var(--font-script);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--gold-dim);
+    }
+
+    /* Formatted Screenplay Paper Sheet */
+    .screenplay-sheet {
+      background: var(--bg-stage);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 4vw, 54px) clamp(18px, 5vw, 68px);
+      box-shadow: var(--shadow-studio);
+      font-family: var(--font-script);
+      font-size: 15px;
+      line-height: 1.72;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .sp-header-banner {
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .sp-scene-number {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .sp-act-tag {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .sp-slugline {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-top: 4px;
+    }
+
+    .sp-camera-note {
+      padding: 10px 14px;
+      border-left: 3px solid var(--gold);
+      background: var(--gold-dim);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .sp-atmosphere-note {
+      padding: 10px 14px;
+      border-left: 3px solid var(--emerald);
+      background: var(--emerald-soft);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 13px;
+      font-style: italic;
+      color: var(--text-secondary);
+    }
+
+    .sp-action {
+      color: var(--text-primary);
+    }
+
+    .sp-dialogue-block {
+      max-width: 520px;
+      width: 100%;
+      margin: 4px auto;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .sp-character {
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .sp-parenthetical {
+      text-align: center;
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .sp-speech {
+      text-align: left;
+      color: var(--text-primary);
+    }
+
+    .sp-expanded-beat {
+      padding: 14px 16px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--crimson-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sp-transition {
+      text-align: right;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* ==========================================================================
+       5. RIGHT SIDEBAR: 200-SCENE BLUEPRINT NAVIGATOR
+       ========================================================================== */
+    .act-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .act-tab {
+      padding: 6px 4px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .act-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .act-tab.active {
+      background: var(--gold);
+      color: #090a0d;
+      border-color: var(--gold);
+    }
+
+    .scene-nav-item {
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .scene-nav-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .scene-nav-item.active {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      box-shadow: inset 3px 0 0 var(--gold);
+    }
+
+    .scene-nav-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-script);
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .scene-nav-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .scene-nav-beat {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .bookmarks-strip {
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+    }
+
+    .bm-chip {
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-light);
+      font-family: var(--font-script);
+      font-size: 10.5px;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       6. FLOATING TABLE READ TELEPROMPTER & TOAST
+       ========================================================================== */
+    .teleprompter-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 35;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 7px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-studio);
+    }
+
+    .teleprompter-bar input[type="range"] {
+      width: 110px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .toast-msg {
+      position: fixed;
+      top: 76px;
+      right: 18px;
+      z-index: 60;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: var(--shadow-studio);
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast-msg.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 45;
+    }
+
+    /* ==========================================================================
+       7. RESPONSIVE BREAKPOINTS & PRINT MODE
+       ========================================================================== */
+    @media (max-width: 1160px) {
+      .studio-shell {
+        grid-template-columns: 280px minmax(0, 1fr);
+      }
+      .pane-right {
+        position: fixed;
+        right: 0;
+        top: 64px;
+        bottom: 0;
+        width: 320px;
+        max-width: 88vw;
+        z-index: 50;
+        transform: translateX(100%);
+        transition: transform 0.28s ease;
+      }
+      .pane-right.open {
+        transform: translateX(0);
+      }
+      .mobile-scenes-btn {
+        display: inline-flex !important;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .studio-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .pane-left {
+        position: fixed;
+        left: 0;
+        top: 64px;
+        bottom: 0;
+        width: 310px;
+        max-width: 88vw;
+        z-index: 50;
+        transform: translateX(-100%);
+        transition: transform 0.28s ease;
+      }
+      .pane-left.open {
+        transform: translateX(0);
+      }
+      .mobile-catalog-btn {
+        display: inline-flex !important;
+      }
+      .center-stage {
+        padding: 14px 14px 76px;
+      }
+    }
+
+    @media print {
+      .studio-header,
+      .pane-left,
+      .pane-right,
+      .script-toolbar,
+      .teleprompter-bar,
+      .toast-msg,
+      .drawer-backdrop {
+        display: none !important;
+      }
+      .studio-shell {
+        display: block;
+      }
+      .center-stage {
+        padding: 0;
+      }
+      .movie-hero-card,
+      .screenplay-sheet {
+        box-shadow: none;
+        border: none;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Studio Navigation Bar -->
+  <header class="studio-header">
+    <div class="brand-cluster">
+      <button id="open-catalog-drawer" class="btn mobile-drawer-btn mobile-catalog-btn" aria-label="Open 5,000 Movies Catalog">
+        ☰ Movies
+      </button>
+
+      <div class="brand-emblem">5K</div>
+
+      <div class="brand-titles">
+        <div class="brand-title-row">
+          <span class="brand-title">5,000 Movies Master Archive</span>
+          <span class="author-badge">by Amim Ahsan</span>
+        </div>
+        <div class="brand-sub">1,000,000 Total Scenes • 200 Complete Scenes Per Movie • 5-Act Studio Blueprint</div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button id="open-scenes-drawer" class="btn mobile-drawer-btn mobile-scenes-btn" aria-label="Open 200-Scene Navigator">
+        200 Scenes
+      </button>
+
+      <button id="theme-toggle-btn" class="btn" title="Switch Studio Obsidian / Screenplay Paper Theme">
+        <span id="theme-icon">☀️</span>
+        <span id="theme-text">Screenplay Paper</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop for Slide-Out Drawers -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast-msg" class="toast-msg">Saved</div>
+
+  <!-- 3-Pane Studio Workspace -->
+  <div class="studio-shell">
+
+    <!-- =====================================================================
+         LEFT PANE: 5,000-MOVIE CATALOG EXPLORER (#0001 TO #5000)
+         ===================================================================== -->
+    <aside id="left-catalog-pane" class="pane pane-left" aria-label="5,000 Movies Catalog">
+      <div class="pane-header">
+        <div class="pane-heading-row">
+          <span class="pane-title">5,000 Movies</span>
+          <span id="catalog-count-label" class="pane-counter">5,000 Titles</span>
+        </div>
+
+        <input id="movie-search-input" class="input-control" type="text" placeholder="Search title, #ID, hero, setting..." />
+
+        <div class="jump-row">
+          <input id="movie-jump-input" class="input-control" type="number" min="1" max="5000" placeholder="Jump ID (1–5000)" />
+          <button id="movie-jump-btn" class="btn btn-gold">Go</button>
+        </div>
+
+        <div id="genre-filter-pills" class="genre-pills">
+          <button class="pill-btn active" data-genre="ALL">All 5,000</button>
+          <button class="pill-btn" data-genre="Investigative & Noir">Noir</button>
+          <button class="pill-btn" data-genre="Historical & Epic">Epic</button>
+          <button class="pill-btn" data-genre="Sci-Fi & Future">Sci-Fi</button>
+          <button class="pill-btn" data-genre="Human Drama & Mindful">Mindful</button>
+          <button class="pill-btn" data-genre="Action & Wilderness">Wilderness</button>
+        </div>
+      </div>
+
+      <div id="movie-catalog-list" class="pane-scroll">
+        <!-- Populated dynamically with 25 movies per page -->
+      </div>
+
+      <div class="pane-footer">
+        <button id="prev-page-btn" class="btn" style="padding:5px 9px;">← Prev</button>
+        <span id="page-readout">Page 1 / 200</span>
+        <button id="next-page-btn" class="btn" style="padding:5px 9px;">Next →</button>
+      </div>
+    </aside>
+
+    <!-- =====================================================================
+         CENTER STAGE: ACTIVE MOVIE DOSSIER & FORMATTED SCREENPLAY READER
+         ===================================================================== -->
+    <main class="center-stage">
+      <!-- Active Movie Header Card -->
+      <section class="movie-hero-card">
+        <div class="hero-badges">
+          <span id="hero-movie-id" class="hero-badge">MOVIE #0001 OF 5000</span>
+          <span id="hero-genre-badge" class="hero-badge secondary">Sci-Fi &amp; Future</span>
+          <span id="hero-runtime-badge" class="hero-badge secondary">200 Scenes • 168 Min</span>
+          <span id="hero-author-badge" class="hero-badge secondary">Created by Amim Ahsan</span>
+        </div>
+
+        <h1 id="hero-movie-title" class="hero-title">10 Billion: City of God</h1>
+        <p id="hero-movie-logline" class="hero-logline">
+          When Earth's population crosses ten billion, an orbital architect and a street-level water engineer race to prevent a vertical megacity from fracturing into warring atmospheric tiers.
+        </p>
+
+        <div class="hero-specs-grid">
+          <div class="spec-box">
+            <div class="spec-label">Protagonist</div>
+            <div id="spec-protagonist" class="spec-val">Zayed Rahman</div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-label">Counterpart / Antagonist</div>
+            <div id="spec-antagonist" class="spec-val">Director Kaelen Vance</div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-label">Primary World / Setting</div>
+            <div id="spec-setting" class="spec-val">New Dhaka Spire &amp; Orbital Ring</div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-label">Director Cut &amp; Motif</div>
+            <div id="spec-motif" class="spec-val">Anamorphic Rain • Vertical Gravity</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screenplay Scene Controls Toolbar -->
+      <section class="script-toolbar" aria-label="Screenplay Controls">
+        <div class="toolbar-group">
+          <button id="prev-scene-btn" class="btn">← Previous Scene</button>
+          <span id="toolbar-scene-indicator" class="scene-status-pill">SCENE 001 / 200</span>
+          <button id="next-scene-btn" class="btn">Next Scene →</button>
+        </div>
+
+        <div class="toolbar-group">
+          <button id="expand-scene-btn" class="btn btn-gold">+ Expand Scene Dialogue &amp; Action</button>
+          <button id="bookmark-scene-btn" class="btn">☆ Bookmark Scene</button>
+          <button id="print-scene-btn" class="btn">Export / Print Scene</button>
+        </div>
+      </section>
+
+      <!-- Formatted Hollywood Screenplay Sheet -->
+      <article id="screenplay-sheet" class="screenplay-sheet" aria-label="Formatted Screenplay Scene">
+        <!-- Populated dynamically via JS -->
+      </article>
+    </main>
+
+    <!-- =====================================================================
+         RIGHT PANE: 200-SCENE BLUEPRINT NAVIGATOR (ACTS I – V)
+         ===================================================================== -->
+    <aside id="right-scenes-pane" class="pane pane-right" aria-label="200-Scene Blueprint Navigator">
+      <div class="pane-header">
+        <div class="pane-heading-row">
+          <span class="pane-title">200-Scene Blueprint</span>
+          <span id="scene-act-summary" class="pane-counter">Act I (1–40)</span>
+        </div>
+
+        <!-- 5-Act Range Tabs -->
+        <div id="act-range-tabs" class="act-tabs">
+          <button class="act-tab active" data-act="1">Act I<br/>1–40</button>
+          <button class="act-tab" data-act="2">Act II<br/>41–80</button>
+          <button class="act-tab" data-act="3">Act III<br/>81–120</button>
+          <button class="act-tab" data-act="4">Act IV<br/>121–160</button>
+          <button class="act-tab" data-act="5">Act V<br/>161–200</button>
+        </div>
+
+        <input id="scene-search-input" class="input-control" type="text" placeholder="Filter 200 scenes by # or beat..." />
+      </div>
+
+      <!-- Bookmarked Scenes Strip for Active Movie -->
+      <div id="bookmarks-strip" class="bookmarks-strip" style="display:none;">
+        <span style="color:var(--text-muted);font-weight:600;">Bookmarked:</span>
+        <div id="bookmarks-chips" style="display:flex;flex-wrap:wrap;gap:4px;"></div>
+      </div>
+
+      <div id="scene-navigator-list" class="pane-scroll">
+        <!-- Populated dynamically with scenes in selected Act or Search -->
+      </div>
+
+      <div class="pane-footer">
+        <span>200 Scenes / Movie</span>
+        <span id="right-pane-movie-tag">Movie #0001</span>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Floating Table Read Teleprompter Auto-Scroll Bar -->
+  <div class="teleprompter-bar" role="region" aria-label="Table Read Auto-Scroll">
+    <button id="teleprompter-toggle-btn" class="btn btn-gold" style="padding:5px 12px;border-radius:999px;">
+      <span id="tp-icon">▶</span>
+      <span id="tp-label">Table Read Auto-Scroll</span>
+    </button>
+    <input id="teleprompter-speed" type="range" min="1" max="10" value="3" aria-label="Auto-Scroll Speed" />
+    <span id="tp-speed-label" style="font-family:var(--font-script);font-size:11px;color:var(--gold);font-weight:700;">3x</span>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. DETERMINISTIC SEEDED ENGINE FOR ALL 5,000 MOVIES & 200 SCENES EACH
+       ========================================================================== */
+    const TOTAL_MOVIES = 5000;
+    const SCENES_PER_MOVIE = 200;
+    const MOVIES_PER_PAGE = 25;
+
+    // Curated Flagship Movies (#0001 to #0012)
+    const FLAGSHIP_MOVIES = {
+      1: {
+        title: "10 Billion: City of God",
+        genre: "Sci-Fi & Future",
+        protagonist: "Zayed Rahman",
+        antagonist: "Director Kaelen Vance",
+        setting: "New Dhaka Spire & Orbital Ring",
+        motif: "Vertical Gravity • Monsoon Sky-Bridges",
+        runtime: "168 Min",
+        logline: "When Earth's population crosses ten billion, an orbital architect and a street-level water engineer race to prevent a vertical megacity from fracturing into warring atmospheric tiers."
+      },
+      2: {
+        title: "2AM: The Sundarbans Ledger",
+        genre: "Investigative & Noir",
+        protagonist: "Detective Hance",
+        antagonist: "Syndicate Broker Arman",
+        setting: "Sundarbans Tidal Creeks & Bay Trench",
+        motif: "02:00 AM Rain • Royal Honey Cipher",
+        runtime: "154 Min",
+        logline: "Hired at 02:00 AM in mangrove rain, Detective Hance follows wild honey, laundered gold bullion, and ghost cargo manifests from tidal jungle creeks to abyssal ocean lanes."
+      },
+      3: {
+        title: "Bimbisara: The Ground of Asbab",
+        genre: "Historical & Epic",
+        protagonist: "King Bimbisara",
+        antagonist: "King Pradyota of Avanti",
+        setting: "Rajagriha Citadel & Ganges Delta",
+        motif: "Iron Crown • River Diplomacy",
+        runtime: "176 Min",
+        logline: "Stepping onto Magadha's throne surrounded by hostile empires, young King Bimbisara replaces endless border wars with matrimonial statecraft and river-to-sea trade routes."
+      },
+      4: {
+        title: "Boat: Sleep Haven",
+        genre: "Human Drama & Mindful",
+        protagonist: "Aravind Sen",
+        antagonist: "The Weight of Urban Noise",
+        setting: "Still Twilight River & Starlit Channel",
+        motif: "4-4-6 Breath • Brass Lantern Glow",
+        runtime: "132 Min",
+        logline: "A weary architect steps onto a hand-planed wooden boat at twilight, drifting through river mist and starlight to release compulsion and awaken as a free, mindful human."
+      },
+      5: {
+        title: "Life on My Own Terms",
+        genre: "Human Drama & Mindful",
+        protagonist: "Kabir Chowdhury",
+        antagonist: "Chairman Julian Mercer",
+        setting: "Coastal Lighthouse & Glass Boardrooms",
+        motif: "Unwritten Compass • Sovereign Choice",
+        runtime: "145 Min",
+        logline: "Walking away from a predestined corporate dynasty at dawn, an uncompromising creator rebuilds an independent life across continents without surrendering his principles."
+      },
+      6: {
+        title: "The Archies: Green Park Anthem",
+        genre: "Human Drama & Mindful",
+        protagonist: "Archie Andrews & Veronica Lodge",
+        antagonist: "Developer Hiram Lodge",
+        setting: "Riverdale Hill Station & Green Park",
+        motif: "1960s Vinyl • Acoustic Protest",
+        runtime: "142 Min",
+        logline: "In a misty Anglo-Indian hill town in 1964, seven lifelong friends unite music, friendship, and youth idealism to save their beloved Green Park from demolition."
+      },
+      7: {
+        title: "2AM: Velvet Honey & The Midnight Freighter",
+        genre: "Investigative & Noir",
+        protagonist: "Detective Hance",
+        antagonist: "Captain Sorin Cross",
+        setting: "South China Sea & Storm Shipping Lane",
+        motif: "Radar Blackout • Amber Nectar Seal",
+        runtime: "149 Min",
+        logline: "When an automated super-freighter vanishes off radar at 02:00 AM, Detective Hance boards through a typhoon to uncover who bought the crew's silence."
+      },
+      8: {
+        title: "Champa: Port of the Eastern Sea",
+        genre: "Historical & Epic",
+        protagonist: "Admiral Gunakar",
+        antagonist: "King Brahmadatta of Anga",
+        setting: "Champa Harbor & Bay of Bengal",
+        motif: "Severed Harbor Chains • Monsoon Fleet",
+        runtime: "162 Min",
+        logline: "Under cover of a pre-dawn monsoon squall, Magadha's river fleet severs the iron harbor chains of Champa to open an unbroken maritime corridor to Bengal."
+      },
+      9: {
+        title: "Canopy Gold: The Amazon Cipher",
+        genre: "Action & Wilderness",
+        protagonist: "Detective Hance",
+        antagonist: "Cartel Boss Mateo Silva",
+        setting: "Upper Amazon Basin & Cloud Canopy",
+        motif: "Smoked Bee-Hunter Bait • Emerald Mist",
+        runtime: "151 Min",
+        logline: "Deep beneath a hundred-foot rainforest canopy, a vanished survey team's beeswax-sealed maps point toward an illegal river-dredging empire."
+      },
+      10: {
+        title: "Meridian Zero: Abyssal Cable",
+        genre: "Sci-Fi & Future",
+        protagonist: "Dr. Elena Vance",
+        antagonist: "Consortium Envoy Vesper",
+        setting: "Mid-Atlantic Trench & Bathysphere Station",
+        motif: "Bioluminescent Sonar • Pressure Hull",
+        runtime: "158 Min",
+        logline: "Three miles beneath the Atlantic, a deep-sea linguist discovers that an anomalous signal tapping transoceanic fiber cables is rewriting human memory."
+      },
+      11: {
+        title: "Monsoon Express: Darjeeling Midnight",
+        genre: "Investigative & Noir",
+        protagonist: "Inspector Devraj Dutta",
+        antagonist: "Baroness Clara Von Berg",
+        setting: "Eastern Himalayan Narrow-Gauge Railway",
+        motif: "Steam Whistle • Locked Dining Car",
+        runtime: "138 Min",
+        logline: "Stranded by a landslide on a mountain ridge at midnight, twelve passengers aboard a luxury tea train realize the diplomatic courier among them is an impostor."
+      },
+      12: {
+        title: "The Last Lighthouse of Saint Martin",
+        genre: "Action & Wilderness",
+        protagonist: "Keeper Tariq Hasan",
+        antagonist: "Cyclone Kalbaishakhi",
+        setting: "Coral Island Reef & Bay Horizon",
+        motif: "Fresnel Lens • Rising Storm Surge",
+        runtime: "136 Min",
+        logline: "Cut off from the mainland by a Category 5 cyclone, a solitary lighthouse keeper must keep the oil-lit beacon turning to guide a stranded hospital ship."
+      }
+    };
+
+    // Combinatorial Banks for Movies #0013 to #5000
+    const GENRES = [
+      "Investigative & Noir",
+      "Historical & Epic",
+      "Sci-Fi & Future",
+      "Human Drama & Mindful",
+      "Action & Wilderness"
+    ];
+
+    const TITLE_PREFIXES = [
+      "2AM:", "The Chronicles of", "Shadows Over", "Echoes of", "The Last",
+      "Beyond", "Midnight at", "Crown of", "The Silent", "Legacy of",
+      "Whispers in", "The Glass", "River of", "Iron &", "The Lost",
+      "Horizon:", "Under", "The Secret of", "Passage to", "Dawn Over",
+      "The Crimson", "Voyage of", "Archive:", "The Golden", "Protocol:"
+    ];
+
+    const TITLE_CORES = [
+      "Bengal Delta", "Orbital Meridian", "Rajagriha", "Sagar Island", "Monsoon Harbor",
+      "Emerald Canopy", "Abyssal Trench", "Velvet Ledger", "Sandstone Citadel", "Northern Fjord",
+      "Coral Atoll", "Silk Caravan", "Quantum Spire", "Bamboo Grove", "Midnight Ferry",
+      "Silver Compass", "Sunken Vault", "Cloud Forest", "Solaris Ring", "Amber Horizon",
+      "Forgotten Harbor", "Tidal Fortress", "Starlight Channel", "Obsidian Mirror", "Eastern Tide"
+    ];
+
+    const TITLE_SUFFIXES = [
+      "Chronicle", "Protocol", "Reckoning", "Testament", "Odyssey",
+      "Cipher", "Sanctuary", "Conspiracy", "Vigil", "Expedition",
+      "Dynasty", "Nocturne", "Manifest", "Crossing", "Covenant",
+      "Threshold", "Labyrinth", "Awakening", "Meridian", "Requiem"
+    ];
+
+    const FIRST_NAMES = [
+      "Hance", "Aarav", "Nadia", "Kaelen", "Meera", "Julian", "Tariq", "Sora",
+      "Vikram", "Elena", "Rohan", "Zara", "Dev", "clara", " Idris", "Ananya",
+      "Marcus", "Kavya", "Sen", "Maya", "Orion", "Leila", "Dante", "Farhan"
+    ];
+
+    const LAST_NAMES = [
+      "Ahsan", "Rahman", "Vance", "Chowdhury", "Sen", "Mercer", "Dutta", "Kuroda",
+      "Rao", "Sterling", "Varma", "Alvarez", "Bose", "Sinclair", "Malik", "Chen",
+      "Bhattacharya", "Cross", "roy", "Lindqvist", "Hossain", "Moreau", "Sarkar", "Drake"
+    ];
+
+    const SETTINGS_BY_GENRE = {
+      "Investigative & Noir": [
+        "Rain-Slicked Harbor Pier 9 & Customs Vault",
+        "02:00 AM River Ferry & Fogbound Warehouses",
+        "Midnight Jazz Lounge & Encrypted Archive",
+        "Neon Canal District & Sunken Strongroom"
+      ],
+      "Historical & Epic": [
+        "Ancient Sandstone Citadel & Royal Council Hall",
+        "Ganges River Armada & Walled Capital Gates",
+        "Silk Road Mountain Pass & Torchlit Temple",
+        "Eastern Maritime Port & Imperial Treasury"
+      ],
+      "Sci-Fi & Future": [
+        "Orbital Elevator Spire & Stratospheric Ring",
+        "Sub-Oceanic Research Dome & Trench Lab",
+        "Solar-Sail Colony & Deep Space Relay",
+        "Bioluminescent Megacity & Memory Vault"
+      ],
+      "Human Drama & Mindful": [
+        "Quiet Wooden Boat & Mist-Covered River",
+        "Himalayan Tea Estate & Cedar Sanctuary",
+        "Coastal Cliff Lighthouse & Wind-Swept Pier",
+        "Autumn Courtyard & Restored Bookshop"
+      ],
+      "Action & Wilderness": [
+        "Dense Mangrove Labyrinth & Monsoon Rapids",
+        "High-Altitude Glacier Ridge & Rope Bridge",
+        "Uncharted Coral Archipelago & Storm Reef",
+        "Deep Rainforest Canopy & Abandoned Outpost"
+      ]
+    };
+
+    const MOTIFS_BY_GENRE = {
+      "Investigative & Noir": [
+        "02:00 AM Rain • Honey-Waxed Cipher",
+        "Sodium Streetlamps • Double-Entry Ledger",
+        "Brass Compass • Ticking Pocket Watch",
+        "Cigarette Smoke • Wet Cobblestone Reflections"
+      ],
+      "Historical & Epic": [
+        "Iron Crown • Blood-Rust & Diplomacy",
+        "Sacred Fire • River-to-Sea Cartography",
+        "Monsoon Banners • Elephant Vanguard",
+        "Carved Stone Edicts • Ancestral Oath"
+      ],
+      "Sci-Fi & Future": [
+        "Zero-Gravity Dust • Holographic Telemetry",
+        "Bioluminescent Sonar • Titanium Hull",
+        "Chronos Drift • Glass Observatory",
+        "Orbital Dawn • Quantum Resonance"
+      ],
+      "Human Drama & Mindful": [
+        "4-4-6 Breath • Brass Lantern on Water",
+        "Morning Mist • Unhurried Footsteps",
+        "Acoustic Guitar • Handwritten Letters",
+        "Open Horizon • Quiet Human Freedom"
+      ],
+      "Action & Wilderness": [
+        "Category-5 Squall • Rope & Steel",
+        "Tidal Surge • Torchlight in Canopy",
+        "Glacial Wind • Flare Signal at Dusk",
+        "Wild Current • Survival Instinct"
+      ]
+    };
+
+    function capitalize(str) {
+      const s = str.trim();
+      return s.charAt(0).toUpperCase() + s.slice(1);
+    }
+
+    // Deterministic Movie Metadata Generator (1..5000)
+    const movieCache = new Map();
+
+    function getMovieById(id) {
+      const movieId = Math.max(1, Math.min(TOTAL_MOVIES, Number(id) || 1));
+      if (movieCache.has(movieId)) return movieCache.get(movieId);
+
+      let movie;
+      if (FLAGSHIP_MOVIES[movieId]) {
+        movie = { id: movieId, ...FLAGSHIP_MOVIES[movieId] };
+      } else {
+        const genre = GENRES[(movieId * 7 + 3) % GENRES.length];
+        const p1 = TITLE_PREFIXES[(movieId * 13) % TITLE_PREFIXES.length];
+        const p2 = TITLE_CORES[(movieId * 19 + 5) % TITLE_CORES.length];
+        const p3 = TITLE_SUFFIXES[(movieId * 29 + 11) % TITLE_SUFFIXES.length];
+        const title = `${p1} ${p2} ${p3}`;
+
+        const heroFirst = capitalize(FIRST_NAMES[(movieId * 11 + 2) % FIRST_NAMES.length]);
+        const heroLast = capitalize(LAST_NAMES[(movieId * 17 + 7) % LAST_NAMES.length]);
+        const rivalFirst = capitalize(FIRST_NAMES[(movieId * 23 + 9) % FIRST_NAMES.length]);
+        const rivalLast = capitalize(LAST_NAMES[(movieId * 31 + 4) % LAST_NAMES.length]);
+
+        const settingsList = SETTINGS_BY_GENRE[genre];
+        const motifsList = MOTIFS_BY_GENRE[genre];
+        const setting = settingsList[(movieId * 3) % settingsList.length];
+        const motif = motifsList[(movieId * 5) % motifsList.length];
+        const runtime = `${128 + ((movieId * 7) % 54)} Min`;
+
+        const loglines = {
+          "Investigative & Noir": `Summoned at 02:00 AM to ${setting.toLowerCase()}, ${heroFirst} ${heroLast} unravels a multi-million-dollar trail of forged manifests and honey-sweetened alibis engineered by ${rivalFirst} ${rivalLast}.`,
+          "Historical & Epic": `Amid shifting borders around ${setting.toLowerCase()}, ${heroFirst} ${heroLast} must outmaneuver ${rivalFirst} ${rivalLast} through bold statecraft, river alliances, and iron resolve.`,
+          "Sci-Fi & Future": `Stationed inside ${setting.toLowerCase()}, ${heroFirst} ${heroLast} uncovers an anomaly hidden by ${rivalFirst} ${rivalLast} that threatens to sever humanity's link to its own future.`,
+          "Human Drama & Mindful": `Seeking stillness across ${setting.toLowerCase()}, ${heroFirst} ${heroLast} confronts the silent pressure of ${rivalFirst} ${rivalLast} and reclaims an unhurried, sovereign life.`,
+          "Action & Wilderness": `Cut off inside ${setting.toLowerCase()}, ${heroFirst} ${heroLast} leads a perilous expedition against time and the ruthless ambitions of ${rivalFirst} ${rivalLast}.`
+        };
+
+        movie = {
+          id: movieId,
+          title,
+          genre,
+          protagonist: `${heroFirst} ${heroLast}`,
+          antagonist: `${rivalFirst} ${rivalLast}`,
+          setting,
+          motif,
+          runtime,
+          logline: loglines[genre]
+        };
+      }
+
+      movieCache.set(movieId, movie);
+      return movie;
+    }
+
+    // ==========================================================================
+    // 2. DETERMINISTIC 200-SCENE SCREENPLAY GENERATOR PER MOVIE
+    // ==========================================================================
+    const ACT_STRUCTURES = [
+      { act: 1, roman: "ACT I", range: "1–40", name: "The World & The Inciting Spark" },
+      { act: 2, roman: "ACT II", range: "41–80", name: "Crossing Thresholds & Rising Stakes" },
+      { act: 3, roman: "ACT III", range: "81–120", name: "Midpoint Reversal & Deepening Labyrinth" },
+      { act: 4, roman: "ACT IV", range: "121–160", name: "The Crucible & Dark Night of the Soul" },
+      { act: 5, roman: "ACT V", range: "161–200", name: "The Reckoning & New Horizon" }
+    ];
+
+    const INT_EXT = ["EXT.", "INT.", "INT./EXT."];
+    const TIMES_OF_DAY = [
+      "02:00 AM", "DAWN", "MORNING", "HIGH NOON", "LATE AFTERNOON", "DUSK", "TWILIGHT", "MIDNIGHT"
+    ];
+
+    const SUB_LOCATIONS = [
+      "MAIN COMMAND DECK", "ARCHIVE VAULT", "RAIN-SLICKED PIER", "COUNCIL CHAMBER",
+      "WATCHTOWER BALCONY", "CANOPY OUTPOST", "INNER SANCTUM", "HARBOR CROSSING",
+      "OBSERVATION GALLERY", "ENGINE CORRIDOR", "LANTERN-LIT SKIFF", "EASTERN GATEWAY",
+      "SUBMERGED LOCK", "MAP ROOM", "RIVERBANK CAMP", "SUMMIT RIDGE"
+    ];
+
+    const DRAMATIC_BEATS = [
+      "Opening Atmosphere & Visual Motif",
+      "First Whisper of the Anomaly",
+      "The Retainer & Unspoken Terms",
+      "Inspecting the Physical Evidence",
+      "A Warning from an Old Ally",
+      "Crossing the Border in Mist",
+      "First Confrontation of Wits",
+      "Decoding the Hidden Ledger",
+      "False Trail & decoy Witness",
+      "Quiet Vigil Before the Storm",
+      "Midpoint Discovery Changes Everything",
+      "The Honey Trap Revealed",
+      "Betrayal Inside the Inner Circle",
+      "Navigating the Narrow Channel",
+      "Sacrifice of the Safe Route",
+      "All Seems Lost at the Waterline",
+      "Reclaiming Clarity & Breath",
+      "Assembling the Final Proof",
+      "The Climactic Face-Off",
+      "Resolution & Open Horizon"
+    ];
+
+    const CAMERA_DIRECTIONS = [
+      "Slow anamorphic dolly push-in at floor level, catching dust motes and amber reflections across wet stone.",
+      "Wide symmetrical master framing; the protagonist stands centered between two towering shadows.",
+      "Handheld 35mm tracking shot gliding smoothly behind the protagonist's shoulder through narrow passageways.",
+      "Low-angle tilt upward as rain streaks across the lens, isolating the silhouette against a bruised sky.",
+      "Static tripod hold for eight full beats—letting micro-expressions carry the weight before a word is spoken.",
+      "Slow orbital crane sweep revealing the vast geography surrounding the isolated characters."
+    ];
+
+    const NATURE_EFFECTS = [
+      "Distant thunder rolls across the water; a single night kite circles once above the roofline.",
+      "Cool mist rises off the river surface, softening sharp edges into silver-blue silhouettes.",
+      "Wind forces open a high shutter, scattering loose parchment leaves across the floor.",
+      "Steady 02:00 AM rain drums a hypnotic rhythm against timber and tempered glass.",
+      "First light of dawn ignites the eastern waterline in molten gold.",
+      "Deep nocturnal stillness—only the gentle lap of current against the hull breaks the silence."
+    ];
+
+    function getActInfoForScene(sceneNum) {
+      const idx = Math.min(4, Math.floor((sceneNum - 1) / 40));
+      return ACT_STRUCTURES[idx];
+    }
+
+    function generateSceneData(movie, sceneNum, extraExpansions = 0) {
+      const s = Math.max(1, Math.min(SCENES_PER_MOVIE, Number(sceneNum) || 1));
+      const seed = movie.id * 313 + s * 47;
+      const actInfo = getActInfoForScene(s);
+
+      const prefix = INT_EXT[(seed + s) % INT_EXT.length];
+      const subLoc = SUB_LOCATIONS[(seed * 3 + s * 5) % SUB_LOCATIONS.length];
+      const timeOfDay = TIMES_OF_DAY[(seed + s * 2) % TIMES_OF_DAY.length];
+      const beatName = DRAMATIC_BEATS[(s - 1) % DRAMATIC_BEATS.length];
+      const cameraNote = CAMERA_DIRECTIONS[(seed + s * 7) % CAMERA_DIRECTIONS.length];
+      const natureNote = NATURE_EFFECTS[(seed * 5 + s) % NATURE_EFFECTS.length];
+
+      const heroUpper = movie.protagonist.toUpperCase();
+      const rivalUpper = movie.antagonist.toUpperCase();
+      const primaryZone = movie.setting.split("&")[0].trim().toUpperCase();
+
+      const slugline = `${prefix} ${primaryZone} - ${subLoc} - ${timeOfDay}`;
+
+      // Tailor dialogue and action uniquely per scene index & movie identity
+      const dialogueVariants = [
+        {
+          parenthetical: "(studying the evidence in low light)",
+          heroLine: `Scene ${s} of this trail doesn't lie, ${movie.antagonist}. Every mark in ${subLoc.toLowerCase()} points back to the same hidden ledger.`,
+          rivalParenthetical: "(calm, unhurried)",
+          rivalLine: `You mistake patience for guilt, ${movie.protagonist}. In ${movie.setting}, survival belongs to whoever controls the current.`
+        },
+        {
+          parenthetical: "(lowering voice as rain deepens)",
+          heroLine: `They offered a sweet price to make me look away before ${timeOfDay.toLowerCase()}. They forgot I don't work for comfort—I work for the truth.`,
+          rivalParenthetical: "(stepping closer to the lantern)",
+          rivalLine: `Then look closely at what that truth costs when the tide turns at Scene ${s}.`
+        },
+        {
+          parenthetical: "(to the horizon, steady)",
+          heroLine: `A wall only protects you until someone learns how to read the water around it. ${movie.motif.split("•")[0].trim()} tells the whole story.`,
+          rivalParenthetical: "(with a faint, guarded smile)",
+          rivalLine: `Let us see whether your principles hold when the storm reaches the inner gate.`
+        },
+        {
+          parenthetical: "(examining the seal)",
+          heroLine: `Two sets of footprints, one altered manifest, and a missing hour between midnight and ${timeOfDay}. The pattern is locked.`,
+          rivalParenthetical: "(measuring every word)",
+          rivalLine: `Even if you prove the motive, ${movie.protagonist}, you still have to cross the open channel alive.`
+        }
+      ];
+
+      const dv = dialogueVariants[(seed + s) % dialogueVariants.length];
+
+      const action1 = `In ${actInfo.roman} (${actInfo.name}), ${movie.protagonist} enters ${subLoc.toLowerCase()} carrying the weight of ${movie.title}. The atmosphere carries the unmistakable signature of ${movie.motif.toLowerCase()}.`;
+      const action2 = `${movie.antagonist} waits near the threshold, flanked by shadows and cold calculation. Between them lies the contested turning point of Scene ${s}: ${beatName.toLowerCase()}.`;
+
+      const expandedBlocks = [];
+      for (let i = 1; i <= extraExpansions; i++) {
+        expandedBlocks.push({
+          note: `EXTENDED BEAT ${i} — DIRECTOR'S ANNOTATED INSERT (SCENE ${s})`,
+          action: `${movie.protagonist} pauses beside the rain-streaked edge of ${subLoc.toLowerCase()}, cross-checking the coordinates from earlier in ${actInfo.roman} against the shifting shadows of ${movie.setting}.`,
+          speaker: heroUpper,
+          parenthetical: "(quietly, resolving the next move)",
+          line: `Every detail from Scene 1 to Scene ${s} leads here. Once we cross this mark, there is no turning back.`
+        });
+      }
+
+      const transitions = [
+        "CUT TO:",
+        "DISSOLVE TO:",
+        "SMASH CUT TO:",
+        "MATCH CUT TO:",
+        s === 200 ? "FADE OUT — END OF FILM." : `CONTINUED IN SCENE ${String(s + 1).padStart(3, "0")}...`
+      ];
+      const transition = s === 200 ? "FADE OUT — END OF MOVIE (200 SCENES COMPLETE)." : transitions[(seed + s) % (transitions.length - 1)];
+
+      return {
+        sceneNum: s,
+        actInfo,
+        beatName,
+        slugline,
+        cameraNote,
+        natureNote,
+        action1,
+        action2,
+        heroUpper,
+        rivalUpper,
+        dv,
+        expandedBlocks,
+        transition
+      };
+    }
+
+    // ==========================================================================
+    // 3. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // ==========================================================================
+    const state = {
+      activeMovieId: 1,
+      activeSceneNum: 1,
+      catalogPage: 1,
+      selectedGenre: "ALL",
+      movieSearch: "",
+      activeAct: 1,
+      sceneSearch: "",
+      theme: "obsidian",
+      bookmarks: {}, // { [movieId]: [sceneNum, ...] }
+      expansions: {}, // { `${movieId}_${sceneNum}`: count }
+      teleprompterActive: false,
+      teleprompterSpeed: 3
+    };
+
+    function loadPersistedState() {
+      try {
+        const raw = localStorage.getItem("amim_5000_movies_state_v1");
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.activeMovieId >= 1 && parsed.activeMovieId <= TOTAL_MOVIES) state.activeMovieId = parsed.activeMovieId;
+        if (parsed.activeSceneNum >= 1 && parsed.activeSceneNum <= SCENES_PER_MOVIE) state.activeSceneNum = parsed.activeSceneNum;
+        if (parsed.theme === "paper" || parsed.theme === "obsidian") state.theme = parsed.theme;
+        if (parsed.bookmarks && typeof parsed.bookmarks === "object") state.bookmarks = parsed.bookmarks;
+        if (parsed.expansions && typeof parsed.expansions === "object") state.expansions = parsed.expansions;
+      } catch (err) {}
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(
+          "amim_5000_movies_state_v1",
+          JSON.stringify({
+            activeMovieId: state.activeMovieId,
+            activeSceneNum: state.activeSceneNum,
+            theme: state.theme,
+            bookmarks: state.bookmarks,
+            expansions: state.expansions
+          })
+        );
+      } catch (err) {}
+    }
+
+    let toastTimeout = null;
+    function showToast(text) {
+      const el = document.getElementById("toast-msg");
+      el.textContent = text;
+      el.classList.add("visible");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.remove("visible"), 2200);
+    }
+
+    // ==========================================================================
+    // 4. LEFT CATALOG RENDERING (5,000 MOVIES WITH FILTERING & PAGINATION)
+    // ==========================================================================
+    let filteredMovieIds = [];
+
+    function rebuildFilteredMovieIds() {
+      const q = state.movieSearch.trim().toLowerCase();
+      const genre = state.selectedGenre;
+      const result = [];
+
+      for (let id = 1; id <= TOTAL_MOVIES; id++) {
+        const m = getMovieById(id);
+        if (genre !== "ALL" && m.genre !== genre) continue;
+        if (q) {
+          const idStr = `#${String(id).padStart(4, "0")}`;
+          const matches =
+            idStr.includes(q) ||
+            String(id) === q ||
+            m.title.toLowerCase().includes(q) ||
+            m.genre.toLowerCase().includes(q) ||
+            m.setting.toLowerCase().includes(q) ||
+            m.protagonist.toLowerCase().includes(q);
+          if (!matches) continue;
+        }
+        result.push(id);
+      }
+
+      filteredMovieIds = result;
+      const maxPages = Math.max(1, Math.ceil(filteredMovieIds.length / MOVIES_PER_PAGE));
+      if (state.catalogPage > maxPages) state.catalogPage = maxPages;
+    }
+
+    function renderCatalog() {
+      rebuildFilteredMovieIds();
+      const listEl = document.getElementById("movie-catalog-list");
+      listEl.innerHTML = "";
+
+      const totalFiltered = filteredMovieIds.length;
+      const totalPages = Math.max(1, Math.ceil(totalFiltered / MOVIES_PER_PAGE));
+      const startIdx = (state.catalogPage - 1) * MOVIES_PER_PAGE;
+      const slice = filteredMovieIds.slice(startIdx, startIdx + MOVIES_PER_PAGE);
+
+      document.getElementById("catalog-count-label").textContent = `${totalFiltered.toLocaleString()} Titles`;
+      document.getElementById("page-readout").textContent = `Page ${state.catalogPage} / ${totalPages}`;
+      document.getElementById("prev-page-btn").disabled = state.catalogPage <= 1;
+      document.getElementById("next-page-btn").disabled = state.catalogPage >= totalPages;
+
+      if (slice.length === 0) {
+        listEl.innerHTML = `<div style="padding:24px 12px;text-align:center;font-size:12px;color:var(--text-muted);">No movies match your search filter.</div>`;
+        return;
+      }
+
+      slice.forEach(id => {
+        const m = getMovieById(id);
+        const isActive = id === state.activeMovieId;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `movie-item${isActive ? " active" : ""}`;
+        btn.innerHTML = `
+          <div class="movie-item-top">
+            <span class="movie-id-tag">#${String(m.id).padStart(4, "0")}</span>
+            <span class="movie-genre-tag">${m.genre.split("&")[0].trim()}</span>
+          </div>
+          <div class="movie-item-title">${m.title}</div>
+          <div class="movie-item-meta">${m.protagonist} • 200 Scenes</div>
+        `;
+        btn.addEventListener("click", () => {
+          selectMovie(id, 1);
+          closeDrawers();
+        });
+        listEl.appendChild(btn);
+      });
+    }
+
+    // ==========================================================================
+    // 5. RIGHT PANE: 200-SCENE BLUEPRINT NAVIGATOR & BOOKMARKS
+    // ==========================================================================
+    function renderBookmarksStrip() {
+      const strip = document.getElementById("bookmarks-strip");
+      const chipsWrap = document.getElementById("bookmarks-chips");
+      const list = state.bookmarks[state.activeMovieId] || [];
+
+      if (list.length === 0) {
+        strip.style.display = "none";
+        return;
+      }
+
+      strip.style.display = "flex";
+      chipsWrap.innerHTML = "";
+      list.slice().sort((a, b) => a - b).forEach(sNum => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "bm-chip";
+        chip.textContent = `Sc ${String(sNum).padStart(3, "0")}`;
+        chip.addEventListener("click", () => {
+          selectScene(sNum);
+          closeDrawers();
+        });
+        chipsWrap.appendChild(chip);
+      });
+    }
+
+    function renderSceneNavigator() {
+      const movie = getMovieById(state.activeMovieId);
+      const listEl = document.getElementById("scene-navigator-list");
+      listEl.innerHTML = "";
+
+      const q = state.sceneSearch.trim().toLowerCase();
+      const actStart = (state.activeAct - 1) * 40 + 1;
+      const actEnd = state.activeAct * 40;
+
+      const actObj = ACT_STRUCTURES[state.activeAct - 1];
+      document.getElementById("scene-act-summary").textContent = q
+        ? "Filtered (1–200)"
+        : `${actObj.roman} (${actObj.range})`;
+      document.getElementById("right-pane-movie-tag").textContent = `Movie #${String(movie.id).padStart(4, "0")}`;
+
+      // Highlight active Act tab
+      document.querySelectorAll(".act-tab").forEach(tab => {
+        const tAct = Number(tab.dataset.act);
+        tab.classList.toggle("active", !q && tAct === state.activeAct);
+      });
+
+      const rangeStart = q ? 1 : actStart;
+      const rangeEnd = q ? SCENES_PER_MOVIE : actEnd;
+      const bookmarkedSet = new Set(state.bookmarks[movie.id] || []);
+
+      let count = 0;
+      for (let s = rangeStart; s <= rangeEnd; s++) {
+        const sc = generateSceneData(movie, s, 0);
+        if (q) {
+          const sTag = `scene ${s} ${String(s).padStart(3, "0")}`;
+          const matches =
+            sTag.includes(q) ||
+            sc.beatName.toLowerCase().includes(q) ||
+            sc.slugline.toLowerCase().includes(q);
+          if (!matches) continue;
+        }
+
+        count++;
+        const isCurrent = s === state.activeSceneNum;
+        const isBm = bookmarkedSet.has(s);
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = `scene-nav-item${isCurrent ? " active" : ""}`;
+        item.innerHTML = `
+          <div class="scene-nav-top">
+            <span>SCENE ${String(s).padStart(3, "0")} ${isBm ? "★" : ""}</span>
+            <span>${sc.actInfo.roman}</span>
+          </div>
+          <div class="scene-nav-title">${sc.beatName}</div>
+          <div class="scene-nav-beat">${sc.slugline}</div>
+        `;
+        item.addEventListener("click", () => {
+          selectScene(s);
+          closeDrawers();
+        });
+        listEl.appendChild(item);
+      }
+
+      if (count === 0) {
+        listEl.innerHTML = `<div style="padding:24px 12px;text-align:center;font-size:12px;color:var(--text-muted);">No scenes match "${state.sceneSearch}".</div>`;
+      }
+    }
+
+    // ==========================================================================
+    // 6. CENTER STAGE: RENDER ACTIVE MOVIE & FORMATTED SCREENPLAY SCENE
+    // ==========================================================================
+    function renderCenterStage() {
+      const movie = getMovieById(state.activeMovieId);
+      const expKey = `${movie.id}_${state.activeSceneNum}`;
+      const extraCount = state.expansions[expKey] || 0;
+      const sc = generateSceneData(movie, state.activeSceneNum, extraCount);
+
+      // Populate Movie Hero Card
+      document.getElementById("hero-movie-id").textContent = `MOVIE #${String(movie.id).padStart(4, "0")} OF 5000`;
+      document.getElementById("hero-genre-badge").textContent = movie.genre;
+      document.getElementById("hero-runtime-badge").textContent = `200 Scenes • ${movie.runtime}`;
+      document.getElementById("hero-movie-title").textContent = movie.title;
+      document.getElementById("hero-movie-logline").textContent = movie.logline;
+      document.getElementById("spec-protagonist").textContent = movie.protagonist;
+      document.getElementById("spec-antagonist").textContent = movie.antagonist;
+      document.getElementById("spec-setting").textContent = movie.setting;
+      document.getElementById("spec-motif").textContent = movie.motif;
+
+      // Update Toolbar State
+      document.getElementById("toolbar-scene-indicator").textContent = `SCENE ${String(sc.sceneNum).padStart(3, "0")} / 200`;
+      document.getElementById("prev-scene-btn").disabled = sc.sceneNum <= 1;
+      document.getElementById("next-scene-btn").disabled = sc.sceneNum >= SCENES_PER_MOVIE;
+
+      const bmList = state.bookmarks[movie.id] || [];
+      const isBookmarked = bmList.includes(sc.sceneNum);
+      const bmBtn = document.getElementById("bookmark-scene-btn");
+      bmBtn.textContent = isBookmarked ? "★ Bookmarked" : "☆ Bookmark Scene";
+      bmBtn.classList.toggle("btn-active", isBookmarked);
+
+      // Build Screenplay Sheet HTML
+      const sheet = document.getElementById("screenplay-sheet");
+      let expandedHtml = "";
+      sc.expandedBlocks.forEach(blk => {
+        expandedHtml += `
+          <div class="sp-expanded-beat">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:var(--gold);">${blk.note}</div>
+            <p class="sp-action">${blk.action}</p>
+            <div class="sp-dialogue-block">
+              <div class="sp-character">${blk.speaker}</div>
+              <div class="sp-parenthetical">${blk.parenthetical}</div>
+              <p class="sp-speech">${blk.line}</p>
+            </div>
+          </div>
+        `;
+      });
+
+      sheet.innerHTML = `
+        <div class="sp-header-banner">
+          <span class="sp-scene-number">SCENE ${String(sc.sceneNum).padStart(3, "0")} — "${sc.beatName.toUpperCase()}"</span>
+          <span class="sp-act-tag">${sc.actInfo.roman}: ${sc.actInfo.name}</span>
+        </div>
+
+        <div class="sp-slugline">${sc.slugline}</div>
+
+        <div class="sp-camera-note"><strong>CAMERA &amp; LENS:</strong> ${sc.cameraNote}</div>
+
+        <p class="sp-action">${sc.action1}</p>
+
+        <div class="sp-atmosphere-note"><strong>ATMOSPHERE &amp; NATURE:</strong> ${sc.natureNote}</div>
+
+        <p class="sp-action">${sc.action2}</p>
+
+        <div class="sp-dialogue-block">
+          <div class="sp-character">${sc.heroUpper}</div>
+          <div class="sp-parenthetical">${sc.dv.parenthetical}</div>
+          <p class="sp-speech">${sc.dv.heroLine}</p>
+        </div>
+
+        <div class="sp-dialogue-block">
+          <div class="sp-character">${sc.rivalUpper}</div>
+          <div class="sp-parenthetical">${sc.dv.rivalParenthetical}</div>
+          <p class="sp-speech">${sc.dv.rivalLine}</p>
+        </div>
+
+        ${expandedHtml}
+
+        <div class="sp-transition">${sc.transition}</div>
+      `;
+    }
+
+    function selectMovie(movieId, sceneNum = 1) {
+      state.activeMovieId = Math.max(1, Math.min(TOTAL_MOVIES, Number(movieId) || 1));
+      state.activeSceneNum = Math.max(1, Math.min(SCENES_PER_MOVIE, Number(sceneNum) || 1));
+      state.activeAct = Math.ceil(state.activeSceneNum / 40);
+
+      // Sync catalog page to show the active movie if unfiltered
+      if (state.selectedGenre === "ALL" && !state.movieSearch.trim()) {
+        state.catalogPage = Math.ceil(state.activeMovieId / MOVIES_PER_PAGE);
+      }
+
+      persistState();
+      renderCatalog();
+      renderBookmarksStrip();
+      renderSceneNavigator();
+      renderCenterStage();
+    }
+
+    function selectScene(sceneNum) {
+      state.activeSceneNum = Math.max(1, Math.min(SCENES_PER_MOVIE, Number(sceneNum) || 1));
+      state.activeAct = Math.ceil(state.activeSceneNum / 40);
+      persistState();
+      renderSceneNavigator();
+      renderCenterStage();
+
+      const sheetTop = document.getElementById("screenplay-sheet").getBoundingClientRect().top + window.scrollY - 82;
+      window.scrollTo({ top: Math.max(0, sheetTop), behavior: "smooth" });
+    }
+
+    // ==========================================================================
+    // 7. THEME SWITCHER, TELEPROMPTER & EVENT HANDLERS
+    // ==========================================================================
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      const isPaper = state.theme === "paper";
+      document.getElementById("theme-icon").textContent = isPaper ? "🌙" : "☀️";
+      document.getElementById("theme-text").textContent = isPaper ? "Studio Obsidian" : "Screenplay Paper";
+    }
+
+    // Mobile Drawers
+    const leftPane = document.getElementById("left-catalog-pane");
+    const rightPane = document.getElementById("right-scenes-pane");
+    const backdrop = document.getElementById("drawer-backdrop");
+
+    function openLeftDrawer() {
+      rightPane.classList.remove("open");
+      leftPane.classList.add("open");
+      backdrop.style.display = "block";
+    }
+
+    function openRightDrawer() {
+      leftPane.classList.remove("open");
+      rightPane.classList.add("open");
+      backdrop.style.display = "block";
+    }
+
+    function closeDrawers() {
+      leftPane.classList.remove("open");
+      rightPane.classList.remove("open");
+      backdrop.style.display = "none";
+    }
+
+    document.getElementById("open-catalog-drawer").addEventListener("click", openLeftDrawer);
+    document.getElementById("open-scenes-drawer").addEventListener("click", openRightDrawer);
+    backdrop.addEventListener("click", closeDrawers);
+
+    // Theme Button
+    document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+      state.theme = state.theme === "obsidian" ? "paper" : "obsidian";
+      applyTheme();
+      persistState();
+    });
+
+    // Left Catalog Search, Jump & Pagination
+    document.getElementById("movie-search-input").addEventListener("input", e => {
+      state.movieSearch = e.target.value;
+      state.catalogPage = 1;
+      renderCatalog();
+    });
+
+    function handleJumpToMovie() {
+      const val = parseInt(document.getElementById("movie-jump-input").value, 10);
+      if (!isNaN(val) && val >= 1 && val <= TOTAL_MOVIES) {
+        state.selectedGenre = "ALL";
+        state.movieSearch = "";
+        document.getElementById("movie-search-input").value = "";
+        document.querySelectorAll("#genre-filter-pills .pill-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.genre === "ALL");
+        });
+        selectMovie(val, 1);
+        showToast(`Loaded Movie #${String(val).padStart(4, "0")}`);
+      } else {
+        showToast("Enter a movie ID from 1 to 5000");
+      }
+    }
+
+    document.getElementById("movie-jump-btn").addEventListener("click", handleJumpToMovie);
+    document.getElementById("movie-jump-input").addEventListener("keydown", e => {
+      if (e.key === "Enter") handleJumpToMovie();
+    });
+
+    document.querySelectorAll("#genre-filter-pills .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.selectedGenre = btn.dataset.genre;
+        state.catalogPage = 1;
+        document.querySelectorAll("#genre-filter-pills .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCatalog();
+      });
+    });
+
+    document.getElementById("prev-page-btn").addEventListener("click", () => {
+      if (state.catalogPage > 1) {
+        state.catalogPage--;
+        renderCatalog();
+      }
+    });
+
+    document.getElementById("next-page-btn").addEventListener("click", () => {
+      const maxPages = Math.max(1, Math.ceil(filteredMovieIds.length / MOVIES_PER_PAGE));
+      if (state.catalogPage < maxPages) {
+        state.catalogPage++;
+        renderCatalog();
+      }
+    });
+
+    // Right Pane: Act Range Tabs & Scene Search
+    document.querySelectorAll("#act-range-tabs .act-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        state.activeAct = Number(tab.dataset.act);
+        state.sceneSearch = "";
+        document.getElementById("scene-search-input").value = "";
+        renderSceneNavigator();
+      });
+    });
+
+    document.getElementById("scene-search-input").addEventListener("input", e => {
+      state.sceneSearch = e.target.value;
+      renderSceneNavigator();
+    });
+
+    // Center Toolbar Actions
+    document.getElementById("prev-scene-btn").addEventListener("click", () => {
+      if (state.activeSceneNum > 1) selectScene(state.activeSceneNum - 1);
+    });
+
+    document.getElementById("next-scene-btn").addEventListener("click", () => {
+      if (state.activeSceneNum < SCENES_PER_MOVIE) selectScene(state.activeSceneNum + 1);
+    });
+
+    document.getElementById("expand-scene-btn").addEventListener("click", () => {
+      const key = `${state.activeMovieId}_${state.activeSceneNum}`;
+      state.expansions[key] = (state.expansions[key] || 0) + 1;
+      persistState();
+      renderCenterStage();
+      showToast(`Added extended beat to Scene ${String(state.activeSceneNum).padStart(3, "0")}`);
+    });
+
+    document.getElementById("bookmark-scene-btn").addEventListener("click", () => {
+      const mId = state.activeMovieId;
+      const sNum = state.activeSceneNum;
+      if (!state.bookmarks[mId]) state.bookmarks[mId] = [];
+      const idx = state.bookmarks[mId].indexOf(sNum);
+      if (idx >= 0) {
+        state.bookmarks[mId].splice(idx, 1);
+        showToast(`Removed bookmark on Scene ${String(sNum).padStart(3, "0")}`);
+      } else {
+        state.bookmarks[mId].push(sNum);
+        showToast(`Bookmarked Scene ${String(sNum).padStart(3, "0")}`);
+      }
+      persistState();
+      renderBookmarksStrip();
+      renderSceneNavigator();
+      renderCenterStage();
+    });
+
+    document.getElementById("print-scene-btn").addEventListener("click", () => {
+      window.print();
+    });
+
+    // Table Read Auto-Scroll Teleprompter
+    let tpRaf = null;
+    function stepTeleprompter() {
+      if (!state.teleprompterActive) return;
+      window.scrollBy(0, state.teleprompterSpeed * 0.45);
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        stopTeleprompter();
+        return;
+      }
+      tpRaf = requestAnimationFrame(stepTeleprompter);
+    }
+
+    function startTeleprompter() {
+      state.teleprompterActive = true;
+      document.getElementById("tp-icon").textContent = "⏸";
+      document.getElementById("tp-label").textContent = "Pause Auto-Scroll";
+      tpRaf = requestAnimationFrame(stepTeleprompter);
+    }
+
+    function stopTeleprompter() {
+      state.teleprompterActive = false;
+      document.getElementById("tp-icon").textContent = "▶";
+      document.getElementById("tp-label").textContent = "Table Read Auto-Scroll";
+      cancelAnimationFrame(tpRaf);
+    }
+
+    document.getElementById("teleprompter-toggle-btn").addEventListener("click", () => {
+      if (state.teleprompterActive) stopTeleprompter();
+      else startTeleprompter();
+    });
+
+    document.getElementById("teleprompter-speed").addEventListener("input", e => {
+      state.teleprompterSpeed = Number(e.target.value);
+      document.getElementById("tp-speed-label").textContent = `${state.teleprompterSpeed}x`;
+    });
+
+    // Keyboard Navigation
+    document.addEventListener("keydown", e => {
+      if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      if (e.key === "Escape") closeDrawers();
+      if (e.key === "ArrowRight" && state.activeSceneNum < SCENES_PER_MOVIE) {
+        selectScene(state.activeSceneNum + 1);
+      } else if (e.key === "ArrowLeft" && state.activeSceneNum > 1) {
+        selectScene(state.activeSceneNum - 1);
+      }
+    });
+
+    // Initialize Studio Archive
+    loadPersistedState();
+    applyTheme();
+    selectMovie(state.activeMovieId, state.activeSceneNum);
+  </script>
+</body>
+</html>
